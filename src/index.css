@@ -190,8 +190,33 @@
   animation: menu-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    transform: translate3d(0, -2px, 0);
+    background-color: var(--muted);
+    border-color: color-mix(in oklch, var(--foreground) 22%, var(--border));
+    box-shadow: 0 14px 32px -20px color-mix(in oklch, var(--foreground) 40%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-in {
     animation: none;
+  }
+
+  .card-hover {
+    transition: none;
+  }
+
+  .card-hover:hover {
+    transform: none;
   }
 }
