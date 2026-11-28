@@ -37,6 +37,8 @@ function validate(fields: Fields): Errors {
 export function ContactForm() {
   const [fields, setFields] = useState<Fields>(emptyFields)
   const [errors, setErrors] = useState<Errors>({})
+  const [consent, setConsent] = useState(false)
+  const [consentError, setConsentError] = useState(false)
   const [sent, setSent] = useState(false)
 
   function update(key: keyof Fields, value: string) {
@@ -57,8 +59,15 @@ export function ContactForm() {
     const firstInvalid = (["name", "phone", "message"] as const).find(
       (key) => nextErrors[key],
     )
+    if (!consent) setConsentError(true)
+
     if (firstInvalid) {
       document.getElementById(firstInvalid)?.focus()
+      return
+    }
+
+    if (!consent) {
+      document.getElementById("consent")?.focus()
       return
     }
 
@@ -79,6 +88,8 @@ export function ContactForm() {
           onClick={() => {
             setFields(emptyFields)
             setErrors({})
+            setConsent(false)
+            setConsentError(false)
             setSent(false)
           }}
         >
@@ -147,6 +158,35 @@ export function ContactForm() {
         {errors.message ? (
           <p id="message-error" className="text-sm text-destructive" role="alert">
             {errors.message}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex items-start gap-3">
+          <input
+            id="consent"
+            name="consent"
+            type="checkbox"
+            checked={consent}
+            aria-invalid={consentError ? true : undefined}
+            aria-describedby={consentError ? "consent-error" : undefined}
+            className="mt-0.5 size-5 shrink-0 accent-primary"
+            onChange={(event) => {
+              setConsent(event.target.checked)
+              if (event.target.checked) setConsentError(false)
+            }}
+          />
+          <label htmlFor="consent" className="text-sm leading-relaxed">
+            Согласен на обработку персональных данных.{" "}
+            <a href="#privacy" className="underline">
+              Политика конфиденциальности
+            </a>
+          </label>
+        </div>
+        {consentError ? (
+          <p id="consent-error" className="text-sm text-destructive" role="alert">
+            Нужно согласие на обработку персональных данных
           </p>
         ) : null}
       </div>

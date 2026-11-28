@@ -10,6 +10,7 @@ const links = [
   { href: "#objects", label: "Объекты" },
   { href: "#process", label: "Этапы" },
   { href: "#faq", label: "Вопросы" },
+  { href: "#contacts", label: "Контакты" },
 ]
 
 function onNavClick(event: MouseEvent<HTMLAnchorElement>) {

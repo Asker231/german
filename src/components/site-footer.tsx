@@ -6,12 +6,14 @@ const links = [
   { href: "#objects", label: "Объекты" },
   { href: "#process", label: "Этапы" },
   { href: "#faq", label: "Вопросы" },
+  { href: "#contacts", label: "Контакты" },
   { href: "#contact", label: "Написать" },
+  { href: "#privacy", label: "Политика конфиденциальности" },
 ]
 
 export function SiteFooter() {
   return (
-    <footer className="rise mt-12 border-t pt-6" style={{ animationDelay: "640ms" }}>
+    <footer className="rise mt-12 border-t pt-6" style={{ animationDelay: "800ms" }}>
       <p className="text-sm font-medium">{profile.name}</p>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
         {profile.headline}. {profile.lead}
