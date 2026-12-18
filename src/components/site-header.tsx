@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { profile } from "@/content"
 
 const links = [
-  { href: "#about", label: "О себе" },
+  { href: "#about", label: "О нас" },
   { href: "#services", label: "Услуги" },
   { href: "#objects", label: "Объекты" },
   { href: "#process", label: "Этапы" },
@@ -122,7 +122,7 @@ export function SiteHeader() {
                 {link.label}
               </a>
             ))}
-            <Button variant="outline" className="ml-1 h-11 px-4" asChild>
+            <Button className="ml-1 h-11 px-4" asChild>
               <a href="#contact" onClick={navigate}>
                 Написать
               </a>
@@ -149,7 +149,7 @@ export function SiteHeader() {
               {link.label}
             </a>
           ))}
-          <Button variant="outline" className="mt-1 mb-2 h-11 w-fit px-4" asChild>
+          <Button className="mt-1 mb-2 h-11 w-fit px-4" asChild>
             <a href="#contact" onClick={navigate}>
               Написать
             </a>

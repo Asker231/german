@@ -7,7 +7,7 @@ export function AboutSection() {
       className="rise mt-10 scroll-mt-24"
       style={{ animationDelay: "160ms" }}
     >
-      <h2 className="text-xl font-medium tracking-tight">О себе</h2>
+      <h2 className="text-xl font-medium tracking-tight">О нас</h2>
       <ul className="mt-6 space-y-6">
         {profile.points.map((point) => (
           <li key={point.title}>

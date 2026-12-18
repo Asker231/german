@@ -1,7 +1,7 @@
 import { profile } from "@/content"
 
 const links = [
-  { href: "#about", label: "О себе" },
+  { href: "#about", label: "О нас" },
   { href: "#services", label: "Услуги" },
   { href: "#objects", label: "Объекты" },
   { href: "#process", label: "Этапы" },

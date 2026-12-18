@@ -42,7 +42,7 @@ export function ScrollProgress() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={0}
-        className="h-full w-full origin-left bg-foreground"
+        className="h-full w-full origin-left bg-primary"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

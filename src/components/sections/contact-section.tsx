@@ -9,7 +9,7 @@ export function ContactSection() {
     >
       <h2 className="text-xl font-medium tracking-tight">Обратная связь</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        Оставьте контакты и где стоит колесо — перезвоним и обсудим монтаж.
+        Оставьте контакты и где стоит колесо. Откроется WhatsApp с готовым текстом заявки.
       </p>
       <ContactForm />
     </section>
