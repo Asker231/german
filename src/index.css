@@ -207,8 +207,38 @@
   }
 }
 
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-y {
+  from {
+    transform: translate3d(0, 7px, 0);
+  }
+  to {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+.photo-in {
+  animation: photo-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.float-y {
+  animation: float-y 5.6s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .menu-in {
+  .menu-in,
+  .photo-in,
+  .float-y {
     animation: none;
   }
 

@@ -1,4 +1,4 @@
-import { profile } from "@/content"
+import { contacts, profile } from "@/content"
 
 const data = {
   "@context": "https://schema.org",
@@ -6,8 +6,11 @@ const data = {
     {
       "@type": "ProfessionalService",
       name: profile.name,
+      url: contacts.site,
       description: `${profile.headline}. ${profile.lead}`,
       serviceType: profile.headline,
+      telephone: contacts.phoneHref.replace("tel:", ""),
+      email: contacts.email,
       inLanguage: "ru",
     },
     {

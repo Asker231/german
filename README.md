@@ -1,32 +1,126 @@
-# React + TypeScript + Vite
+# Сайт Panorama Circle
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Это сайт про монтаж колёс обозрения: `montazh-kolesa.ru`.
 
-Currently, two official plugins are available:
+Ниже простая инструкция: как открыть сайт у себя на компьютере и как собрать готовую версию для выкладки в интернет.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Что нужно один раз установить
 
-## React Compiler
+1. Установите [Node.js версии 22](https://nodejs.org/). Берите вариант LTS, если на сайте будет выбор.
+2. Скачайте или скопируйте папку с сайтом на компьютер.
+3. Откройте терминал:
+   - на Mac: программа **Терминал**;
+   - на Windows: **PowerShell** или **Командная строка**.
+4. Перейдите в папку сайта. Пример для Mac:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd /Users/asker/Desktop/german
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Если папка лежит в другом месте, подставьте свой путь.
+
+5. Установите нужные программы для сайта:
+
+```bash
+npm install
+```
+
+Эту команду нужно выполнить один раз. Потом её повторяют только если проект перенесли на другой компьютер.
+
+## Как запустить сайт в режиме разработки
+
+В той же папке выполните:
+
+```bash
+npm run dev
+```
+
+В терминале появится адрес, обычно такой:
+
+```text
+http://localhost:5173/
+```
+
+Откройте его в браузере. Пока команда запущена, сайт можно смотреть и сразу видеть правки.
+
+Чтобы остановить сайт, в терминале нажмите `Ctrl + C`.
+
+## Как собрать готовый сайт
+
+Когда тексты и картинки уже устраивают, выполните:
+
+```bash
+npm run build
+```
+
+Если всё прошло успешно, появится папка `dist`. В интернет выкладывают содержимое этой папки, а не весь проект.
+
+На хостинге Node.js не нужен: туда кладут уже готовые файлы из `dist`.
+
+## Где менять тексты и контакты
+
+Почти все тексты лежат в файле `src/content.ts`.
+
+Там можно поменять:
+
+- название сайта;
+- заголовок и описание на главном экране;
+- блоки «О нас», услуги, этапы, вопросы и политику конфиденциальности;
+- телефон и почту в самом низу файла, в блоке `contacts`.
+
+После правки сохраните файл и обновите страницу в браузере.
+
+## Где лежат картинки
+
+- главный экран, дневное фото: `public/hero-day.jpg`
+- главный экран, вечернее фото: `public/hero-night.jpg`
+- фото услуг: папка `public/services/`
+- фото объектов:
+  - `Сочи/`
+  - `Абхазия/`
+  - `Владивосток/`
+  - обложки городов: `sochi-ferris.jpg`, `abkhazia-ferris.jpg`, `vladivostok-ferris.jpg`
+
+Новую картинку лучше сохранить с тем же именем и в ту же папку, что и старая. Тогда сайт подхватит её сам.
+
+## Промпт для ИИ
+
+Скопируйте текст ниже целиком и вставьте в ChatGPT, Cursor или другой ИИ. В конце допишите, что именно нужно изменить.
+
+```text
+Ты помогаешь править готовый сайт Panorama Circle про монтаж колёс обозрения.
+
+Работай только с этим проектом. Не переписывай сайт заново и не меняй дизайн, если я прямо об этом не попросил.
+
+Что можно менять:
+1. Тексты сайта — в файле src/content.ts.
+2. Телефон и почту — в том же файле, в блоке contacts внизу.
+3. Картинки:
+   - public/hero-day.jpg — главное фото днём;
+   - public/hero-night.jpg — главное фото вечером;
+   - public/services/ — фото услуг;
+   - папки Сочи, Абхазия, Владивосток и файлы sochi-ferris.jpg, abkhazia-ferris.jpg, vladivostok-ferris.jpg — фото объектов.
+
+Правила:
+- Сохраняй русский язык сайта.
+- Не выдумывай новые телефоны, адреса, цены и обещания.
+- Если меняешь телефон, обнови и отображаемый номер, и ссылку phoneHref в формате tel:+7...
+- Если заменяешь картинку, сохрани новое фото с тем же именем файла и в ту же папку.
+- Не удаляй разделы сайта без прямой просьбы.
+- Не трогай настройки сборки, если правка касается только текста или фото.
+- После изменений коротко напиши, какие файлы поменял.
+
+Как проверить:
+- для просмотра: npm run dev
+- для готовой версии: npm run build
+Готовые файлы для выкладки появляются в папке dist.
+
+Моя задача:
+[сюда напишите, что изменить: какой текст, какую картинку, какой телефон]
+```
+
+## Если что-то не запускается
+
+- Если пишет, что `npm` не найден, Node.js не установлен или терминал его не видит. Установите Node.js 22 и откройте терминал заново.
+- Если сайт не открывается, проверьте, что команда `npm run dev` всё ещё работает и вы открыли именно тот адрес, который показал терминал.
+- Если после `npm run build` нет папки `dist`, пришлите текст ошибки из терминала тому, кто делал сайт.

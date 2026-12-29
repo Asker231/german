@@ -1,3 +1,4 @@
+import { SiteLogo } from "@/components/site-logo"
 import { profile } from "@/content"
 
 const links = [
@@ -7,14 +8,15 @@ const links = [
   { href: "#process", label: "Этапы" },
   { href: "#faq", label: "Вопросы" },
   { href: "#contacts", label: "Контакты" },
-  { href: "#contact", label: "Написать" },
   { href: "#privacy", label: "Политика конфиденциальности" },
 ]
 
 export function SiteFooter() {
   return (
     <footer className="rise mt-12 border-t pt-6" style={{ animationDelay: "800ms" }}>
-      <p className="text-sm font-medium">{profile.name}</p>
+      <p className="text-sm font-medium">
+        <SiteLogo name={profile.name} markClassName="size-6" />
+      </p>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
         {profile.headline}. {profile.lead}
       </p>

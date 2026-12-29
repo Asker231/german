@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { cn } from "@/lib/utils"
-import { profile } from "@/content"
+import { SiteLogo } from "@/components/site-logo"
+import { contacts, profile } from "@/content"
 
 const links = [
   { href: "#about", label: "О нас" },
@@ -48,19 +49,19 @@ function BurgerButton({
       <span className="flex w-5 flex-col gap-1.5">
         <span
           className={cn(
-            "h-0.5 bg-foreground transition-transform duration-200 ease-out motion-reduce:transition-none",
+            "h-0.5 bg-current transition-transform duration-200 ease-out motion-reduce:transition-none",
             open && "translate-y-2 rotate-45",
           )}
         />
         <span
           className={cn(
-            "h-0.5 bg-foreground transition-opacity duration-150 motion-reduce:transition-none",
+            "h-0.5 bg-current transition-opacity duration-150 motion-reduce:transition-none",
             open && "opacity-0",
           )}
         />
         <span
           className={cn(
-            "h-0.5 bg-foreground transition-transform duration-200 ease-out motion-reduce:transition-none",
+            "h-0.5 bg-current transition-transform duration-200 ease-out motion-reduce:transition-none",
             open && "-translate-y-2 -rotate-45",
           )}
         />
@@ -72,6 +73,14 @@ function BurgerButton({
 export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
+  const [solid, setSolid] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > window.innerHeight - 80)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   function navigate(event: MouseEvent<HTMLAnchorElement>) {
     setOpen(false)
@@ -108,11 +117,16 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="enter-down sticky top-0 z-40 border-b bg-background"
+      className={cn(
+        "enter-down fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 motion-reduce:transition-none",
+        solid || open
+          ? "border-border bg-background text-foreground"
+          : "border-transparent bg-transparent text-white",
+      )}
     >
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5">
         <a href="#top" onClick={navigate} className="text-sm font-medium">
-          {profile.name}
+          <SiteLogo name={profile.name} />
         </a>
 
         <div className="flex items-center">
@@ -123,9 +137,7 @@ export function SiteHeader() {
               </a>
             ))}
             <Button className="ml-1 h-11 px-4" asChild>
-              <a href="#contact" onClick={navigate}>
-                Написать
-              </a>
+              <a href={contacts.phoneHref}>Позвонить</a>
             </Button>
           </nav>
 
@@ -150,8 +162,8 @@ export function SiteHeader() {
             </a>
           ))}
           <Button className="mt-1 mb-2 h-11 w-fit px-4" asChild>
-            <a href="#contact" onClick={navigate}>
-              Написать
+            <a href={contacts.phoneHref} onClick={() => setOpen(false)}>
+              Позвонить
             </a>
           </Button>
         </nav>

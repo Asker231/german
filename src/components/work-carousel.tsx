@@ -58,18 +58,22 @@ const controlClassName =
   "static top-auto right-auto bottom-auto left-auto my-0 size-11 translate-none"
 
 function CitySlide({ place }: { place: (typeof profile.places)[number] }) {
-  const shots = photos[place.id]
+  const shots = photos[place.id as keyof typeof photos];
   const [index, setIndex] = useState(place.frames.length - 1)
   const frame = place.frames[index]
 
   return (
     <article className="overflow-hidden rounded-2xl border bg-card">
-      <div className="relative aspect-[3/4] bg-muted">
+      <div className="relative h-[min(52svh,28rem)] bg-muted">
         {place.frames.map((item, frameIndex) => (
           <img
             key={item.id}
-            src={shots[item.id]}
-            alt={frameIndex === index ? `${place.title}. ${item.stage}. ${item.text}` : ""}
+            src={shots[item.id as keyof typeof shots]}
+            alt={
+              frameIndex === index
+                ? `${place.title}. ${item.stage}. ${item.text}`
+                : ""
+            }
             className={cn(
               "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
               frameIndex === index ? "opacity-100" : "opacity-0",
@@ -89,7 +93,7 @@ function CitySlide({ place }: { place: (typeof profile.places)[number] }) {
         onPointerDown={(event) => event.stopPropagation()}
       >
         {place.frames.map((item, frameIndex) => {
-          const selected = frameIndex === index
+          const selected = frameIndex === index;
           return (
             <button
               key={item.id}
@@ -102,18 +106,24 @@ function CitySlide({ place }: { place: (typeof profile.places)[number] }) {
               )}
               onClick={() => setIndex(frameIndex)}
             >
-              <img src={shots[item.id]} alt="" className="size-full object-cover" />
+              <img
+                src={shots[item.id as keyof typeof shots]}
+                alt=""
+                className="size-full object-cover"
+              />
             </button>
-          )
+          );
         })}
       </div>
 
       <div className="px-5 pb-5">
         <h3 className="text-lg font-medium">{place.title}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{frame.text}</p>
+        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          {frame.text}
+        </p>
       </div>
     </article>
-  )
+  );
 }
 
 export function WorkCarousel() {
@@ -122,7 +132,7 @@ export function WorkCarousel() {
       opts={{ align: "start", containScroll: "trimSnaps" }}
       id="objects"
       aria-label="Объекты"
-      className="rise mx-[calc((100%-min(36rem,calc(100vw-2.5rem)))/2)] mt-12 w-[min(36rem,calc(100vw-2.5rem))] scroll-mt-24"
+      className="rise mx-[calc((100%-min(48rem,calc(100vw-2.5rem)))/2)] mt-12 w-[min(48rem,calc(100vw-2.5rem))] scroll-mt-24"
       style={{ animationDelay: "320ms" }}
     >
       <div className="flex items-center justify-between gap-4">
